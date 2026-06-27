@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TIP</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="tip-page">
+      <section class="hero" aria-label="Tip payment">
+        <div class="art-backdrop" aria-hidden="true"></div>
+        <div class="grain" aria-hidden="true"></div>
+
+        <div class="centerpiece">
+          <button class="tip-button" id="openTip" type="button" aria-haspopup="dialog">
+            <span>tip me</span>
+          </button>
+          <p class="tagline">HRNY.ART</p>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="tip-dialog" id="tipDialog">
+      <form class="tip-card" method="dialog">
+        <button class="icon-close" value="cancel" aria-label="Close payment window" type="submit">×</button>
+        <img class="mark" src="/assets/hrny-mark.png" alt="" aria-hidden="true" />
+
+        <div class="panel-photo" aria-hidden="true"></div>
+        <h1>tip me</h1>
+
+        <div class="amount-grid" role="group" aria-label="Tip amount">
+          <button type="button" data-amount="100">€1</button>
+          <button type="button" data-amount="300">€3</button>
+          <button type="button" data-amount="500">€5</button>
+        </div>
+
+        <label class="custom-amount">
+          <span>custom</span>
+          <span class="money-input">
+            <span>€</span>
+            <input id="customAmount" inputmode="decimal" min="1" step="0.01" placeholder="15.00" />
+          </span>
+        </label>
+
+        <button class="pay-button" id="payButton" type="button">continue</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </dialog>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

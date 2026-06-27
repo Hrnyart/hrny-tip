@@ -1,0 +1,397 @@
+:root {
+  color-scheme: dark;
+  --ink: #fffaf3;
+  --paper: #090806;
+  --muted: rgba(255, 250, 243, 0.72);
+  --dark-glass: rgba(12, 13, 12, 0.82);
+  --button: #fffefa;
+  --button-ink: #0d0d0d;
+  --shadow: 0 26px 80px rgba(0, 0, 0, 0.54);
+  --pixel:
+    "Courier New", "Monaco", "Lucida Console", ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+.tip-page {
+  width: min(100vw, 440px);
+  min-height: 100svh;
+  position: relative;
+  overflow: hidden;
+  background: #111;
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.art-backdrop,
+.grain {
+  position: absolute;
+  inset: 0;
+}
+
+.art-backdrop {
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.34)),
+    url("/assets/mobile-bg.png");
+  background-size: cover, cover;
+  background-position: center, center;
+  filter: saturate(0.95) contrast(1.06) brightness(0.9);
+  transform: scale(1.01);
+}
+
+.grain {
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 52% 48%, rgba(255, 250, 243, 0.08), transparent 30%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 30%, rgba(0, 0, 0, 0.44));
+  mix-blend-mode: multiply;
+}
+
+.centerpiece {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  transform: translateY(12svh);
+}
+
+.tip-button {
+  width: min(64vw, 238px);
+  min-height: 118px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgba(8, 9, 9, 0.74), rgba(6, 7, 7, 0.1)),
+    url("/assets/tip-button-photo.png");
+  background-size: cover, cover;
+  background-position: center, center;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 150ms ease,
+    filter 150ms ease;
+}
+
+.tip-button span,
+.tip-card h1,
+.pay-button,
+.amount-grid button,
+.custom-amount {
+  font-family: var(--pixel);
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  text-shadow:
+    2px 0 0 rgba(255, 255, 255, 0.12),
+    0 2px 0 rgba(255, 255, 255, 0.08);
+}
+
+.tip-button span {
+  font-size: clamp(33px, 10vw, 44px);
+  line-height: 0.95;
+}
+
+.tip-button:hover {
+  transform: translateY(-2px) scale(1.015);
+  filter: brightness(1.08);
+}
+
+.tip-button:focus-visible,
+.amount-grid button:focus-visible,
+.pay-button:focus-visible,
+.icon-close:focus-visible,
+.thanks a:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.92);
+  outline-offset: 4px;
+}
+
+.tagline {
+  margin: 0;
+  color: rgba(255, 250, 243, 0.84);
+  font-family: var(--pixel);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.62);
+}
+
+.tip-dialog {
+  width: min(78vw, 280px);
+  border: 0;
+  border-radius: 42px;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.tip-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+.tip-card {
+  position: relative;
+  min-height: min(72svh, 540px);
+  display: grid;
+  align-content: center;
+  gap: 20px;
+  padding: 104px 34px 34px;
+  border: 0;
+  border-radius: 48px;
+  overflow: visible;
+  background:
+    linear-gradient(180deg, rgba(5, 6, 6, 0.18), rgba(5, 6, 6, 0.72)),
+    var(--dark-glass);
+  box-shadow: var(--shadow);
+}
+
+.panel-photo {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.04) 44%, rgba(0, 0, 0, 0.22)),
+    url("/assets/tip-panel-photo.png");
+  background-size: cover, cover;
+  background-position: center, center;
+  filter: brightness(0.92) saturate(0.95);
+}
+
+.mark {
+  position: absolute;
+  z-index: 2;
+  top: -82px;
+  left: 50%;
+  width: 172px;
+  height: 172px;
+  transform: translateX(-50%);
+  object-fit: contain;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.tip-card h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+  font-size: 39px;
+  line-height: 0.95;
+  text-align: center;
+}
+
+.icon-close {
+  position: absolute;
+  z-index: 3;
+  top: 18px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.34);
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.amount-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.amount-grid button,
+.pay-button {
+  min-height: 66px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--button-ink);
+  cursor: pointer;
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.22);
+}
+
+.amount-grid button {
+  width: 112px;
+  font-size: 32px;
+}
+
+.amount-grid button:disabled,
+.pay-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.custom-amount {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 15px;
+  text-align: center;
+}
+
+.money-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 18px;
+  border: 2px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.36);
+  color: #fff;
+}
+
+.money-input input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  text-align: center;
+}
+
+.money-input input::placeholder {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.pay-button {
+  position: relative;
+  z-index: 1;
+  min-height: 56px;
+  font-size: 24px;
+}
+
+.status {
+  position: relative;
+  z-index: 1;
+  min-height: 20px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--pixel);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.success-page {
+  width: min(100vw, 440px);
+  min-height: 100svh;
+  display: grid;
+  place-items: end center;
+  padding: 34px 26px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.62)),
+    url("/assets/mobile-bg.png");
+  background-size: cover, cover;
+  background-position: center, center;
+}
+
+.thanks {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  width: 100%;
+  padding: 28px;
+  border-radius: 40px;
+  background: rgba(0, 0, 0, 0.58);
+  box-shadow: var(--shadow);
+}
+
+.kicker {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--pixel);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.thanks h1 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--pixel);
+  font-size: clamp(34px, 10vw, 44px);
+  line-height: 0.98;
+  text-align: center;
+}
+
+.thanks a {
+  min-width: 138px;
+  min-height: 58px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #fff;
+  color: #0d0d0d;
+  font-family: var(--pixel);
+  font-size: 24px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+@media (min-width: 700px) {
+  body {
+    background:
+      linear-gradient(90deg, #070706, #15110d 45%, #060606);
+  }
+
+  .tip-page,
+  .success-page {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 90px rgba(0, 0, 0, 0.58);
+  }
+}
+
+@media (max-width: 360px) {
+  .tip-button {
+    min-height: 96px;
+  }
+
+  .tip-dialog {
+    width: min(84vw, 268px);
+  }
+
+  .tip-card {
+    padding-inline: 28px;
+  }
+}
